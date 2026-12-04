@@ -1,42 +1,66 @@
 # Zenith Automations
 
-> HighLevel (GoHighLevel) setup, automation and AI agency. We build and run the systems
-> that capture, answer and book leads: CRM and pipelines, workflows, voice and chat AI,
-> A2P 10DLC, websites and funnels, paid ads, social media, Google Business Profile and
-> membership sites — for businesses directly and white-label for agencies.
+> Zenith Automations builds complete GoHighLevel (HighLevel) systems from scratch and runs them: websites and
+> funnels, CRM and pipelines, workflows, AI voice and chat agents, migrations from other platforms, paid ads,
+> social media, Google Business Profile, and SEO, AEO and GEO. Done for you, for businesses directly and
+> white-label for agencies. Founder-led by Anna.
 
 Contact: anna@zenith-automations.com
 Site: https://zenith-automations.com/
+Not to be confused with zenithautomations.com (no hyphen), which is a different company.
+
+## Pages
+
+- [GoHighLevel setup](https://zenith-automations.com/highlevel-setup): full account build in the right order, tested with real data.
+- [Migrations](https://zenith-automations.com/highlevel-migration): moving contacts, funnels and automations out of Wix, ClickFunnels,
+  ActiveCampaign and other tools into one system.
+- [AI voice and chat agents](https://zenith-automations.com/ai-agents): receptionists and chat agents that answer, qualify and book.
+- [SEO, AEO and GEO](https://zenith-automations.com/seo-aeo-geo): getting found on Google and named in AI answers.
+- [White-label for agencies](https://zenith-automations.com/white-label): builds delivered inside the agency's account under its brand.
+- [Results](https://zenith-automations.com/results): six unnamed client projects with what was built and what changed.
 
 ## What we do
 
-- HighLevel setup and migration — domain, email and phone connection, A2P 10DLC
-  registration, pipelines, calendars, forms and the follow-up workflows behind them.
-- Custom HighLevel snapshots — a complete reusable sub-account build per industry.
-- AI voice agents — receptionists that answer calls the team misses and book into the calendar.
-- Conversation AI — SMS, web chat, Instagram and Facebook DM agents that reply in seconds.
-- Missed-call text-back and speed-to-lead automation.
+- GoHighLevel setup from scratch: domain, email and phone connection, A2P 10DLC registration, pipelines,
+  calendars, forms and the follow-up workflows behind them.
+- Migrations into GoHighLevel from other CRMs, funnel builders and email tools.
 - Websites, landing pages and funnels.
+- AI voice agents that answer calls the team misses and book into the calendar.
+- Conversation AI: SMS, web chat, Instagram and Facebook DM agents that reply in seconds.
 - Paid ads (Meta and Google), social media management, Google Business Profile.
+- SEO, AEO and GEO, built into the website from the start.
 - Memberships, online courses and communities.
-- White-label fulfilment for HighLevel agencies, built inside your account under your brand.
+- Custom snapshots and white-label fulfilment for HighLevel agencies.
+
+## Results (client names private)
+
+- Med spa: from 2 leads a day to a peak of 14; 22 leads in the first 48 hours of a new campaign; cost per lead
+  CA$3.38 on CA$74 of ad spend.
+- Coaching business: three platform subscriptions replaced by one system; every client record migrated.
+- Dental assisting school: website, AI assistant, tour booking, enrollment pipeline, course and community built
+  from the ground up.
+- Equipment rental: website, online booking and Stripe payments; first paying customer within a month of launch.
+
+## How we work
+
+Fixed-scope projects, not hourly billing. Discovery in days 1 to 2, a written blueprint with a fixed quote by
+day 5, build in weeks 1 to 3, launch in weeks 3 to 4. Most projects go live in three to four weeks.
 
 ## Industries
 
-Med spa and aesthetics, dental, medical equipment rental, real estate, HVAC, roofing,
-home services, gyms and fitness, coaching and consulting, schools and training providers.
+Med spa and aesthetics, dental, medical equipment rental, real estate, HVAC, roofing, home services, gyms and
+fitness, coaching and consulting, schools and training providers.
 
 ## Common questions
 
-HighLevel setup order: connect domain, email sending and phone number, register A2P 10DLC,
-build pipeline and calendars, build follow-up workflows, then layer AI agents and reporting.
-Skipping the messaging and domain plumbing is the most common reason a HighLevel account
-is never used.
+HighLevel setup order: connect domain, email sending and phone number, register A2P 10DLC, build pipeline and
+calendars, build follow-up workflows, then layer AI agents and reporting. Skipping the messaging and domain
+plumbing is the most common reason a HighLevel account is never used.
 
-A2P 10DLC approval: brand registration is usually quick; campaign review takes days to a
-few weeks. Texts do not deliver reliably until it clears.
+A2P 10DLC approval: brand registration is usually quick; campaign review takes days to a few weeks. Texts do
+not deliver reliably until it clears.
 
-Snapshots: a saved copy of a whole sub-account build that loads into a new sub-account in
-minutes, so every client starts from a proven setup.
+Snapshots: a saved copy of a whole sub-account build that loads into a new sub-account in minutes.
 
-Pricing: fixed-scope projects rather than hourly billing. Scope is quoted against a stated budget.
+Zenith Automations is an independent consultancy, not owned or operated by HighLevel Inc. It is a HighLevel
+affiliate and may earn a commission on sign-ups through its link.
