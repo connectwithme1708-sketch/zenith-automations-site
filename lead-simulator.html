@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lead Leak Simulator | Zenith Automations</title>
+<meta name="description" content="Free lead simulator from Zenith Automations: enter your numbers and see how many enquiries your business loses with no system, with AI set up badly, and with AI set up properly.">
+<link rel="canonical" href="https://zenith-automations.com/lead-simulator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Zenith Automations">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zenith Automations">
+<meta property="og:title" content="Lead Leak Simulator | Zenith Automations">
+<meta property="og:description" content="Free lead simulator from Zenith Automations: enter your numbers and see how many enquiries your business loses with no system, with AI set up badly, and with AI set up properly.">
+<meta property="og:url" content="https://zenith-automations.com/lead-simulator">
+<meta property="og:image" content="https://zenith-automations.com/zenith-facebook-cover-navy.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lead Leak Simulator | Zenith Automations">
+<meta name="twitter:description" content="Free lead simulator from Zenith Automations: enter your numbers and see how many enquiries your business loses with no system, with AI set up badly, and with AI set up properly.">
+<meta name="twitter:image" content="https://zenith-automations.com/zenith-facebook-cover-navy.png">
+<link rel="icon" type="image/png" href="/zenith-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: Zenith's own light brand look (matches zenith-automations.com). Hero with mark, a five-step journey that explains the dots, controls, three lanes, the gap, the method. Single deliberate light look. */
+:root {
+  --night: #F6F9FE;
+  --panel: #FFFFFF;
+  --ink: #0B1D3F;
+  --soft: rgba(11, 29, 63, .74);
+  --faint: rgba(11, 29, 63, .50);
+  --hair: rgba(11, 29, 63, .10);
+  --aqua: #0C8D79;
+  --mint: #16C79A;
+  --blue: #2F6BFF;
+  --violet: #6A5CFF;
+  --rose: #D9417F;
+  --amber: #B57400;
+  --deep: #081329;
+  --on-deep: #F2F6FC;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body {
+  margin: 0;
+  background: var(--night); color: var(--ink); font: 400 15.5px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  position: relative; overflow-x: clip;
+}
+body::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 620px; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+  background-size: 56px 56px; opacity: .55;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 72%); -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 72%); }
+body::before { content: ""; position: absolute; left: 50%; top: -160px; width: 900px; max-width: 100%; height: 520px; transform: translateX(-50%); pointer-events: none; z-index: 0;
+  background: radial-gradient(closest-side, rgba(22, 199, 154, .16), transparent), radial-gradient(closest-side at 75% 40%, rgba(47, 107, 255, .10), transparent); }
+.wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; display: flex; flex-direction: column; gap: 40px; }
+
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); width: max-content; }
+.brand svg { width: 46px; height: 30px; flex: none; }
+.wm { display: grid; gap: 4px; }
+.wm b { font: 800 1rem/1 var(--sans); letter-spacing: .2em; }
+.wm small { font: 600 .46rem/1 var(--sans); letter-spacing: .42em; color: #3fb59c; }
+
+.hero { display: grid; gap: 18px; padding-top: 28px; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font: 500 .74rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--aqua); margin: 0; }
+.kicker::before { content: ""; width: 26px; height: 1px; background: var(--aqua); }
+h1 { margin: 0; font: 800 clamp(2.1rem, 5vw, 3.6rem)/1.04 var(--sans); letter-spacing: -.04em; text-wrap: balance; max-width: 18ch; }
+.serif { font: italic 400 1.12em/1 var(--serif); letter-spacing: -.01em;
+  background: linear-gradient(90deg, var(--aqua), var(--mint) 55%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.lede { margin: 0; color: var(--soft); max-width: 60ch; font-size: 1.06rem; }
+
+h2 { margin: 12px 0 0; font: 800 clamp(1.4rem, 2.6vw, 2rem)/1.1 var(--sans); letter-spacing: -.035em; text-wrap: balance; }
+.section-head { display: grid; gap: 4px; margin-bottom: 18px; }
+.section-head p { margin: 6px 0 0; color: var(--soft); max-width: 62ch; }
+
+/* journey */
+.journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: relative; }
+.journey::before { content: ""; position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: linear-gradient(90deg, var(--aqua), var(--mint), var(--blue)); opacity: .35; }
+.step { position: relative; display: grid; gap: 8px; padding-right: 18px; min-width: 0; }
+.step .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--hair);
+  font: 500 .95rem/1 var(--mono); color: var(--aqua); box-shadow: 0 6px 18px -10px rgba(11, 29, 63, .35); position: relative; z-index: 1; }
+.step h3 { margin: 4px 0 0; font: 700 1rem/1.25 var(--sans); }
+.step p { margin: 0; color: var(--soft); font-size: .9rem; line-height: 1.5; }
+@media (max-width: 820px) {
+  .journey { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .journey::before { left: 21px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; background: linear-gradient(180deg, var(--aqua), var(--mint), var(--blue)); }
+  .step { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding-right: 0; }
+  .step .n { grid-row: span 2; }
+  .step h3 { margin-top: 2px; }
+}
+.legend { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 14px 18px; border: 1px dashed rgba(11, 29, 63, .18); border-radius: 14px; background: rgba(255, 255, 255, .6); font-size: .92rem; color: var(--soft); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.flow { background: var(--blue); } .dot.lost { background: var(--rose); opacity: .7; } .dot.won { background: var(--aqua); }
+
+/* controls */
+.panel { background: var(--panel); border: 1px solid var(--hair); border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px -40px rgba(11, 29, 63, .35); }
+.controls { display: grid; gap: 22px; }
+.label { font: 500 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 .9rem/1 var(--sans); padding: 10px 15px; border-radius: 99px; border: 1px solid var(--hair); background: var(--night); color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s; }
+.chip:hover { border-color: rgba(11, 29, 63, .3); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on-deep); border-color: var(--ink); }
+.chip:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 28px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-weight: 600; font-size: .93rem; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.field output { font: 500 .95rem/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--aqua); white-space: nowrap; }
+.field small { color: var(--faint); font-size: .8rem; }
+input[type="range"] { width: 100%; accent-color: var(--aqua); }
+.run { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 4px; border-top: 1px solid var(--hair); padding-block: 18px 0; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 99px; border: 0; cursor: pointer; text-decoration: none;
+  font: 700 .95rem/1 var(--sans); color: #FFFFFF; background: linear-gradient(90deg, var(--aqua), var(--blue)); box-shadow: 0 14px 30px -14px rgba(47, 107, 255, .6); transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: .6; cursor: default; transform: none; }
+.note { color: var(--faint); font-size: .85rem; }
+
+/* lanes */
+.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 960px) { .lanes { grid-template-columns: minmax(0, 1fr); } }
+.lane { position: relative; background: var(--panel); border: 1px solid var(--hair); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; box-shadow: 0 24px 60px -44px rgba(11, 29, 63, .4); }
+.lane::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; background: radial-gradient(70% 100% at 0% 0%, var(--glow), transparent); pointer-events: none; }
+.lane > * { position: relative; }
+.lane[data-k="none"] { --c: var(--rose); --glow: rgba(217, 65, 127, .10); }
+.lane[data-k="bad"] { --c: var(--amber); --glow: rgba(181, 116, 0, .10); }
+.lane[data-k="good"] { --c: var(--aqua); --glow: rgba(22, 199, 154, .14); }
+.lane .tag { display: inline-flex; align-items: center; gap: 8px; font: 500 .7rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.lane .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.lane h3 { margin: 10px 0 0; font: 800 1.15rem/1.2 var(--sans); letter-spacing: -.02em; }
+.lane .sub { margin: 4px 0 0; color: var(--soft); font-size: .88rem; }
+.canvas-box { background: linear-gradient(180deg, #F2F6FC, #EAF0F9); border: 1px solid var(--hair); border-radius: 14px; width: 100%; }
+.canvas-cap { margin: -8px 0 0; font-size: .78rem; color: var(--faint); }
+canvas { display: block; width: 100%; height: 168px; }
+.head-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; }
+.hs { display: grid; gap: 2px; min-width: 0; }
+.hs b { font: italic 400 2.1rem/1 var(--serif); color: var(--ink); white-space: nowrap; }
+.hs span { color: var(--faint); font-size: .78rem; }
+.funnel { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.funnel li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 2.6rem; align-items: center; gap: 10px; font-size: .84rem; }
+.funnel .bar { height: 6px; border-radius: 99px; background: rgba(11, 29, 63, .07); overflow: hidden; }
+.funnel .bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--c); opacity: .85; }
+.funnel em { font: 500 .82rem/1 var(--mono); font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--soft); }
+.stories { margin: 0; padding: 14px 0 0; border-top: 1px solid var(--hair); list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.stories li { font-size: .86rem; line-height: 1.5; padding-left: 16px; position: relative; color: var(--soft); }
+.stories li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+
+/* gap */
+.gap { position: relative; overflow: hidden; border-radius: 24px; padding: clamp(24px, 4vw, 44px); background: linear-gradient(135deg, var(--ink), var(--deep)); color: var(--on-deep); display: grid; gap: 14px; }
+.gap::before { content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(22, 199, 154, .35), transparent); pointer-events: none; }
+.gap > * { position: relative; }
+.gap .kicker { color: #7EE8D2; } .gap .kicker::before { background: #7EE8D2; }
+.gap .big { margin: 0; font: 800 clamp(1.5rem, 3.4vw, 2.5rem)/1.15 var(--sans); letter-spacing: -.035em; max-width: 26ch; text-wrap: balance; }
+.gap .big .serif { background: linear-gradient(90deg, #7EE8D2, #9FC0FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gap .small { margin: 0; color: rgba(242, 246, 252, .75); max-width: 64ch; }
+
+/* method + cta */
+details { background: var(--panel); border: 1px solid var(--hair); border-radius: 20px; padding: 18px 22px; }
+summary { cursor: pointer; font-weight: 700; }
+.method p { color: var(--soft); font-size: .92rem; max-width: 72ch; }
+.table-box { overflow-x: auto; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: .9rem; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--hair); }
+th { font: 500 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.cta p { margin: 0; max-width: 56ch; color: var(--soft); }
+.cta p strong { color: var(--ink); }
+.fine { color: var(--faint); font-size: .8rem; max-width: 80ch; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .btn, .chip { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/" aria-label="Zenith Automations">
+    <svg viewBox="0 0 124 80" aria-hidden="true">
+      <defs>
+        <linearGradient id="zfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1D3F"/><stop offset="1" stop-color="#2B4A7A"/></linearGradient>
+        <linearGradient id="zorb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a8f80"/><stop offset=".6" stop-color="#3fb59c"/><stop offset="1" stop-color="#7ee8d2"/></linearGradient>
+      </defs>
+      <g transform="translate(60 44) rotate(-22)"><path d="M-58 0 A58 16 0 0 1 58 0" fill="none" stroke="#3fb59c" stroke-width="1.4" opacity=".75"/></g>
+      <path d="M26 8 H100 L50 58 H96 L102 72 H22 L72 22 H32 Z" fill="url(#zfill)"/>
+      <g transform="translate(60 44) rotate(-22)"><path d="M-58 0 A58 16 0 0 0 58 0 A57 9.5 0 0 1 -58 0 Z" fill="url(#zorb)"/></g>
+      <path d="M112 0 L114 6 L120 8 L114 10 L112 16 L110 10 L104 8 L110 6 Z" fill="#0B1D3F"/>
+    </svg>
+    <span class="wm"><b>ZENITH</b><small>AUTOMATIONS</small></span>
+  </a>
+
+  <header class="hero">
+    <p class="kicker">Lead simulator</p>
+    <h1>Where do your enquiries <span class="serif">really</span> go?</h1>
+    <p class="lede">Every business loses some enquiries between the first "hi" and the first payment. Set your own numbers and watch one month play out three ways: with no system, with AI set up badly, and with AI set up properly by someone who planned it.</p>
+  </header>
+
+  <section aria-labelledby="how-h">
+    <div class="section-head">
+      <p class="kicker">How to read it</p>
+      <h2 id="how-h">Every enquiry has five steps to become a customer</h2>
+      <p>An enquiry is anyone new who reaches out: a call, a website form, a DM or an email. At each step some people drop out. The simulator shows where.</p>
+    </div>
+    <div class="journey">
+      <div class="step"><span class="n">1</span><h3>Gets a reply</h3><p>Someone, or something, answers the call, message or form.</p></div>
+      <div class="step"><span class="n">2</span><h3>Stays interested</h3><p>The reply was quick and helpful, so they didn't go to a competitor.</p></div>
+      <div class="step"><span class="n">3</span><h3>Books</h3><p>They pick a time for a call, visit, demo or appointment.</p></div>
+      <div class="step"><span class="n">4</span><h3>Shows up</h3><p>They actually turn up. Reminders make the difference here.</p></div>
+      <div class="step"><span class="n">5</span><h3>Buys</h3><p>They become a paying customer.</p></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot flow"></i>Each dot is one person who contacted the business</span>
+      <span><i class="dot lost"></i>A red pile is the people lost at that step, with the count above it</span>
+      <span><i class="dot won"></i>The green dots on the right became paying customers</span>
+    </div>
+  </section>
+
+  <section class="panel controls" aria-label="Your numbers">
+    <div>
+      <p class="label">Your industry</p>
+      <div class="chips" id="industries" role="group" aria-label="Industry"></div>
+    </div>
+    <div class="sliders">
+      <div class="field">
+        <label for="enq">New enquiries a month <output id="enq-o"></output></label>
+        <input type="range" id="enq" min="10" max="500" step="10">
+        <small>Calls, forms, DMs and emails from new people.</small>
+      </div>
+      <div class="field">
+        <label for="val">Average customer value <output id="val-o"></output></label>
+        <input type="range" id="val" min="100" max="20000" step="50">
+        <small>What one new customer is worth to you.</small>
+      </div>
+      <div class="field">
+        <label for="close">Of people you meet, how many buy <output id="close-o"></output></label>
+        <input type="range" id="close" min="5" max="80" step="1">
+        <small>Your close rate once someone shows up.</small>
+      </div>
+      <div class="field">
+        <label for="missed">Calls and messages you miss today <output id="missed-o"></output></label>
+        <input type="range" id="missed" min="0" max="70" step="1">
+        <small>Busy, after hours, on a job, at lunch.</small>
+      </div>
+    </div>
+    <div>
+      <p class="label">How fast you usually reply today</p>
+      <div class="chips" id="speed" role="group" aria-label="Reply speed"></div>
+    </div>
+    <div class="run">
+      <button class="btn" id="run" type="button">Run the month <span aria-hidden="true">→</span></button>
+      <span class="note" id="scale-note"></span>
+    </div>
+  </section>
+
+  <section class="lanes" aria-label="Three ways the month can go">
+    <article class="lane" data-k="none">
+      <div><span class="tag">No system</span><h3>Everything depends on people remembering</h3><p class="sub">Replies when someone has a minute. One follow-up, if any.</p></div>
+      <div class="canvas-box"><canvas aria-label="Simulation with no system"></canvas></div>
+      <p class="canvas-cap">Read left to right: people drop out at each step until only the customers are left.</p>
+      <div class="head-stats"></div>
+      <ul class="funnel"></ul>
+      <ul class="stories"></ul>
+    </article>
+    <article class="lane" data-k="bad">
+      <div><span class="tag">AI set up badly</span><h3>Fast, but nobody planned it</h3><p class="sub">A bot plugged in without real answers, rules or a hand-off.</p></div>
+      <div class="canvas-box"><canvas aria-label="Simulation with AI set up badly"></canvas></div>
+      <p class="canvas-cap">Read left to right: people drop out at each step until only the customers are left.</p>
+      <div class="head-stats"></div>
+      <ul class="funnel"></ul>
+      <ul class="stories"></ul>
+    </article>
+    <article class="lane" data-k="good">
+      <div><span class="tag">AI set up properly</span><h3>Planned, tested and looked after</h3><p class="sub">Every enquiry answered, booked, reminded and followed up.</p></div>
+      <div class="canvas-box"><canvas aria-label="Simulation with AI set up properly"></canvas></div>
+      <p class="canvas-cap">Read left to right: people drop out at each step until only the customers are left.</p>
+      <div class="head-stats"></div>
+      <ul class="funnel"></ul>
+      <ul class="stories"></ul>
+    </article>
+  </section>
+
+  <section class="gap" aria-live="polite">
+    <p class="kicker">The gap</p>
+    <p class="big" id="gap-big"></p>
+    <p class="small" id="gap-small"></p>
+  </section>
+
+  <details class="method">
+    <summary>How this is worked out</summary>
+    <p>The table shows the share of enquiries that get through each step. Your own numbers set steps 1 and 2 in the "No system" column and step 5 in every column. The other figures are planning assumptions, not measured results, so treat every number on this page as an estimate.</p>
+    <div class="table-box"><table id="method-table"></table></div>
+    <p>Customers won = enquiries × the share that gets through each step. Revenue = customers won × average customer value.</p>
+  </details>
+
+  <section class="cta">
+    <p><strong>These are your numbers, roughly.</strong> Want them checked against how your business actually runs? Anna at Zenith Automations will go through your setup with you and show exactly where enquiries slip away.</p>
+    <a class="btn" href="/#contact">Get your own breakdown <span aria-hidden="true">→</span></a>
+  </section>
+  <p class="fine">Estimates only, based on the numbers you enter and the assumptions under "How this is worked out". They are not a promise of results. Every business is different.</p>
+</div>
+
+<script>
+(function () {
+  const INDUSTRIES = {
+    tech: { label: "IT & software", enq: 60, val: 4000, close: 25, missed: 30, speed: "hour", lead: "demo request", after: "at 7:40 pm on a Friday", quote: "proposal", pricing: "pricing for their team size", visit: "demo" },
+    roofing: { label: "Roofing & home services", enq: 80, val: 9000, close: 30, missed: 35, speed: "day", lead: "estimate request", after: "during a Saturday storm", quote: "estimate", pricing: "the cost of a full replacement", visit: "inspection" },
+    hvac: { label: "HVAC & plumbing", enq: 150, val: 650, close: 45, missed: 30, speed: "hour", lead: "no-heat call", after: "at 9 pm", quote: "repair quote", pricing: "the call-out fee", visit: "service visit" },
+    dental: { label: "Dental & clinics", enq: 120, val: 1200, close: 55, missed: 25, speed: "hour", lead: "new-patient enquiry", after: "during the lunch hour", quote: "treatment plan", pricing: "which insurance is accepted", visit: "appointment" },
+    spa: { label: "Med spas & salons", enq: 140, val: 350, close: 50, missed: 35, speed: "day", lead: "booking message on Instagram", after: "while every chair was busy", quote: "package price", pricing: "the price of a treatment", visit: "appointment" },
+    realestate: { label: "Real estate", enq: 90, val: 8000, close: 12, missed: 30, speed: "hour", lead: "property enquiry", after: "on an open-house Sunday", quote: "valuation", pricing: "whether a listing was still available", visit: "viewing" },
+    coaching: { label: "Coaching & consulting", enq: 50, val: 2500, close: 25, missed: 20, speed: "day", lead: "discovery-call request", after: "while you were with a client", quote: "program outline", pricing: "what the program costs", visit: "discovery call" },
+    law: { label: "Law firms", enq: 70, val: 5000, close: 30, missed: 30, speed: "day", lead: "new-case enquiry", after: "after the office closed", quote: "fee estimate", pricing: "whether the firm takes their kind of case", visit: "consultation" },
+    solar: { label: "Solar & renewables", enq: 70, val: 6000, close: 20, missed: 30, speed: "day", lead: "savings-estimate request", after: "on a weekend", quote: "system quote", pricing: "which incentives apply", visit: "site survey" }
+  };
+  const SPEEDS = { fast: ["Under 5 minutes", 1.0], hour: ["Within an hour", 0.78], day: ["Same day", 0.55], next: ["Next day", 0.38] };
+  const STEP_NAMES = ["Gets a reply", "Stays interested", "Books", "Shows up", "Buys"];
+  const STEP_SHORT = ["Reply", "Interest", "Book", "Show", "Buy"];
+  const KEYS = ["none", "bad", "good"];
+  const state = { ind: "tech", enq: 60, val: 4000, close: 25, missed: 30, speed: "hour" };
+
+  function steps(k) {
+    const c = state.close / 100;
+    if (k === "none") return [1 - state.missed / 100, SPEEDS[state.speed][1], 0.60, 0.82, c];
+    if (k === "bad") return [0.97, 0.68, 0.78, 0.80, c];
+    return [0.98, 0.95, 0.85, 0.90, c];
+  }
+  function result(k) {
+    const s = steps(k); let left = state.enq; const remain = s.map(x => (left *= x));
+    return { s, remain, won: remain[4], revenue: remain[4] * state.val };
+  }
+  const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Math.max(0, n));
+  const one = n => (Math.round(n * 10) / 10).toLocaleString("en-US");
+
+  function stories(k) {
+    const i = INDUSTRIES[state.ind];
+    if (k === "none") return [
+      `A ${i.lead} came in ${i.after}. Nobody saw it until the next morning, and by then they had gone elsewhere.`,
+      `A caller reached voicemail while the team was busy. No text went back, so they never tried again.`,
+      `A ${i.quote} went out once with no follow-up. It is still sitting unanswered in their inbox.`];
+    if (k === "bad") return [
+      `The chatbot replied in seconds but guessed at ${i.pricing}, and got it wrong.`,
+      `Two people were booked for the same ${i.visit} slot because the bot could not see the real calendar.`,
+      `Someone replied STOP and kept getting texts. They left a one-star review.`];
+    return [
+      `Every ${i.lead} got a reply within a minute, day or night, using approved answers only.`,
+      `The AI booked straight into the real calendar and passed anything unusual to a person.`,
+      `Reminders went out before each ${i.visit}, and anyone who went quiet got a polite follow-up.`];
+  }
+
+  /* controls */
+  const indBox = document.getElementById("industries");
+  Object.entries(INDUSTRIES).forEach(([id, d]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.id = "ind-" + id; b.textContent = d.label;
+    b.addEventListener("click", () => applyIndustry(id));
+    indBox.appendChild(b);
+  });
+  const speedBox = document.getElementById("speed");
+  Object.entries(SPEEDS).forEach(([id, d]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.id = "spd-" + id; b.textContent = d[0];
+    b.addEventListener("click", () => { state.speed = id; sync(); });
+    speedBox.appendChild(b);
+  });
+  const sliders = { enq: v => v.toLocaleString("en-US"), val: v => money(v), close: v => v + "%", missed: v => v + "%" };
+  Object.keys(sliders).forEach(id => document.getElementById(id).addEventListener("input", e => { state[id] = Number(e.target.value); sync(); }));
+  function applyIndustry(id) {
+    const d = INDUSTRIES[id];
+    Object.assign(state, { ind: id, enq: d.enq, val: d.val, close: d.close, missed: d.missed, speed: d.speed });
+    sync();
+  }
+
+  /* lanes */
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const color = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const H = 168;
+
+  class Lane {
+    constructor(el, k) {
+      this.el = el; this.k = k; this.cv = el.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
+      this.dots = []; this.t = 0; this.anim = false; this.wonDots = 0;
+      new ResizeObserver(() => { this.size(); this.layout(); this.draw(this.anim ? this.t : Infinity); }).observe(this.cv.parentElement);
+    }
+    size() {
+      const dpr = window.devicePixelRatio || 1;
+      this.W = this.cv.parentElement.clientWidth || 300;
+      this.cv.width = Math.round(this.W * dpr); this.cv.height = Math.round(H * dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.gx = [0.15, 0.31, 0.47, 0.63, 0.79].map(f => f * this.W);
+      this.binX = this.W * 0.855;
+    }
+    build() {
+      const total = Math.min(state.enq, 100), s = steps(this.k);
+      let prev = total, cum = 1, alive = total; const fates = [];
+      for (let g = 0; g < 5; g++) { cum *= s[g]; alive = Math.round(total * cum); for (let n = 0; n < prev - alive; n++) fates.push(g); prev = alive; }
+      for (let n = 0; n < alive; n++) fates.push(5);
+      const r = rng(KEYS.indexOf(this.k) * 9973 + state.enq * 31 + Object.keys(INDUSTRIES).indexOf(state.ind));
+      for (let i = fates.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [fates[i], fates[j]] = [fates[j], fates[i]]; }
+      this.wonDots = alive;
+      this.dots = fates.map(f => ({ f, y0: 40 + r() * 38, delay: r() * 2.4, v: 0.9 + r() * 0.35 }));
+      this.layout();
+    }
+    layout() {
+      if (!this.W) this.size();
+      const counts = [0, 0, 0, 0, 0]; let w = 0;
+      const cols = Math.max(2, Math.floor((this.W - 10 - this.binX) / 7));
+      this.dots.forEach(d => {
+        if (d.f < 5) { const k = counts[d.f]++; const c = k % 5, row = Math.floor(k / 5); d.ex = this.gx[d.f] + (c - 2) * 6; d.ey = H - 12 - row * 6; }
+        else { const c = w % cols, row = Math.floor(w / cols); w++; d.ex = this.binX + 6 + c * 7; d.ey = 44 + row * 7; }
+        d.sx = 10; d.stopX = d.f < 5 ? this.gx[d.f] : d.ex;
+        d.travel = (d.stopX - d.sx) / (this.W * 0.22 * d.v);
+      });
+    }
+    draw(t) {
+      const ctx = this.ctx, W = this.W;
+      ctx.clearRect(0, 0, W, H);
+      const faint = color("--faint"), hair = color("--hair"), rose = color("--rose"), aqua = color("--aqua"), blue = color("--blue"), panel = color("--panel");
+      ctx.textBaseline = "middle"; ctx.textAlign = "center";
+      const lostAt = [0, 0, 0, 0, 0]; let wonTotal = 0;
+      this.dots.forEach(d => { if (d.f < 5) lostAt[d.f]++; else wonTotal++; });
+      const final = t === Infinity;
+      this.gx.forEach((x, g) => {
+        ctx.strokeStyle = hair; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+        ctx.beginPath(); ctx.moveTo(x + 0.5, 30); ctx.lineTo(x + 0.5, H - 6); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = aqua; ctx.font = "700 9.5px " + color("--sans"); ctx.fillText(STEP_SHORT[g], x, 12);
+        if (final && lostAt[g]) {
+          const rows = Math.ceil(lostAt[g] / 5);
+          ctx.fillStyle = rose; ctx.font = "500 9px " + color("--mono");
+          ctx.fillText("lost " + lostAt[g], x, H - 12 - rows * 6 - 6);
+        }
+      });
+      ctx.fillStyle = aqua; ctx.font = "700 9.5px " + color("--sans"); ctx.textAlign = "left";
+      ctx.fillText(final ? "Won " + wonTotal : "Won", Math.min(this.binX + 4, W - 40), 12);
+      let arrived = 0;
+      this.dots.forEach(d => {
+        const local = t - d.delay; let x, y, col = blue, a = 1;
+        if (t === Infinity || local >= d.travel + 0.5) { x = d.ex; y = d.ey; col = d.f < 5 ? rose : aqua; a = d.f < 5 ? 0.45 : 1; if (d.f === 5) arrived++; }
+        else if (local < 0) return;
+        else if (local < d.travel) { x = d.sx + (d.stopX - d.sx) * (local / d.travel); y = d.y0; }
+        else { const p = (local - d.travel) / 0.5, e = 1 - Math.pow(1 - p, 3); x = d.stopX + (d.ex - d.stopX) * e; y = d.y0 + (d.ey - d.y0) * e; col = d.f < 5 ? rose : aqua; a = d.f < 5 ? 1 - 0.55 * e : 1; }
+        ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 2.7, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      return arrived;
+    }
+  }
+  const lanes = KEYS.map(k => new Lane(document.querySelector(`.lane[data-k="${k}"]`), k));
+
+  function renderHead(lane, frac) {
+    const r = result(lane.k);
+    lane.el.querySelector(".head-stats").innerHTML =
+      `<div class="hs"><b>${one(r.won * frac)}</b><span>customers won</span></div>
+       <div class="hs"><b>${money(r.revenue * frac)}</b><span>revenue this month</span></div>`;
+  }
+  function renderAll() {
+    lanes.forEach(l => {
+      renderHead(l, 1);
+      const r = result(l.k);
+      l.el.querySelector(".funnel").innerHTML = r.remain.map((v, i) =>
+        `<li><span>${STEP_NAMES[i]}</span><span class="bar"><i style="--w:${(v / state.enq * 100).toFixed(1)}%"></i></span><em>${Math.round(v)}</em></li>`).join("");
+      l.el.querySelector(".stories").innerHTML = stories(l.k).map(s => `<li>${s}</li>`).join("");
+    });
+    const n = result("none"), b = result("bad"), g = result("good");
+    const gap = g.revenue - n.revenue, gapBad = g.revenue - b.revenue;
+    document.getElementById("gap-big").innerHTML = gap > 0
+      ? `Without a proper system, about <span class="serif">${money(gap)}</span> a month never reaches you. That is roughly <span class="serif">${money(gap * 12)}</span> a year.`
+      : `With these numbers, your current setup is already close to a planned system.`;
+    document.getElementById("gap-small").textContent = gapBad > 0
+      ? `Plugging in AI without planning it still leaves about ${money(gapBad)} a month behind. AI makes the work easier only when someone sets it up properly.` : ``;
+    const per = state.enq / Math.min(state.enq, 100);
+    document.getElementById("scale-note").textContent = per > 1.05 ? `Each dot is about ${one(per)} enquiries.` : `Each dot is one enquiry.`;
+    const rows = STEP_NAMES.map((name, i) => `<tr><td>${i + 1}. ${name}</td>${KEYS.map(k => `<td class="n">${Math.round(steps(k)[i] * 100)}%</td>`).join("")}</tr>`).join("");
+    document.getElementById("method-table").innerHTML = `<thead><tr><th>Step</th><th class="n">No system</th><th class="n">AI set up badly</th><th class="n">AI set up properly</th></tr></thead><tbody>${rows}</tbody>`;
+  }
+
+  let raf = 0;
+  function sync() {
+    cancelAnimationFrame(raf); lanes.forEach(l => { l.anim = false; });
+    document.getElementById("run").disabled = false;
+    document.querySelectorAll("#industries .chip").forEach(c => c.setAttribute("aria-pressed", c.id === "ind-" + state.ind));
+    document.querySelectorAll("#speed .chip").forEach(c => c.setAttribute("aria-pressed", c.id === "spd-" + state.speed));
+    Object.entries(sliders).forEach(([id, f]) => { document.getElementById(id).value = state[id]; document.getElementById(id + "-o").textContent = f(state[id]); });
+    lanes.forEach(l => { l.build(); l.draw(Infinity); });
+    renderAll();
+  }
+  document.getElementById("run").addEventListener("click", () => {
+    if (reduce.matches) { sync(); return; }
+    cancelAnimationFrame(raf);
+    const btn = document.getElementById("run"); btn.disabled = true;
+    const start = performance.now();
+    lanes.forEach(l => { l.anim = true; });
+    const tick = now => {
+      const t = (now - start) / 1000; let done = true;
+      lanes.forEach(l => {
+        l.t = t; const arrived = l.draw(t);
+        renderHead(l, l.wonDots ? arrived / l.wonDots : (t > 6 ? 1 : 0));
+        if (t < 2.4 + Math.max(0, ...l.dots.map(d => d.travel)) + 0.6) done = false;
+      });
+      if (!done) raf = requestAnimationFrame(tick);
+      else { lanes.forEach(l => { l.anim = false; l.draw(Infinity); renderHead(l, 1); }); btn.disabled = false; }
+    };
+    raf = requestAnimationFrame(tick);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => lanes.forEach(l => { if (!l.anim) l.draw(Infinity); }));
+  applyIndustry("tech");
+})();
+</script>
+</body>
+</html>
