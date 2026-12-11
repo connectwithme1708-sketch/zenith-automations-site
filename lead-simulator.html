@@ -211,7 +211,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
     </div>
     <div class="legend">
       <span><i class="dot flow"></i>Each dot is one person who contacted the business</span>
-      <span><i class="dot lost"></i>A red pile is the people lost at that step, with the count above it</span>
+      <span><i class="dot lost"></i>A red pile is the people lost at that step; the number above it is how many</span>
       <span><i class="dot won"></i>The green dots on the right became paying customers</span>
     </div>
   </section>
@@ -428,7 +428,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
         if (final && lostAt[g]) {
           const rows = Math.ceil(lostAt[g] / 5);
           ctx.fillStyle = rose; ctx.font = "500 9px " + color("--mono");
-          ctx.fillText("lost " + lostAt[g], x, H - 12 - rows * 6 - 6);
+          ctx.fillText((this.W / 5 < 70 ? "−" : "lost ") + lostAt[g], x, H - 12 - rows * 6 - 6);
         }
       });
       ctx.fillStyle = aqua; ctx.font = "700 9.5px " + color("--sans"); ctx.textAlign = "left";
