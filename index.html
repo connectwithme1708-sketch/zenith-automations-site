@@ -1092,7 +1092,7 @@ input[type="range"] { width: 100%; accent-color: var(--aqua); }
 <footer><div class="wrap">
   <span>© <span id="yr">2026</span> Zenith Automations · Done-for-you automation, AI agents and growth</span>
   <nav class="legal-links" aria-label="Legal"><a href="https://zenith-automations.com/privacy">Privacy Policy</a><a href="https://zenith-automations.com/terms">Terms &amp; Conditions</a><span>anna@zenith-automations.com</span></nav>
-  <nav class="legal-links" aria-label="Service pages"><a href="highlevel-setup.html">GoHighLevel setup</a><a href="highlevel-migration.html">Migrations</a><a href="ai-agents.html">AI voice and chat agents</a><a href="seo-aeo-geo.html">SEO, AEO and GEO</a><a href="white-label.html">White-label for agencies</a><a href="results.html">Results</a></nav>
+  <nav class="legal-links" aria-label="Service pages"><a href="highlevel-setup.html">GoHighLevel setup</a><a href="highlevel-migration.html">Migrations</a><a href="ai-agents.html">AI voice and chat agents</a><a href="seo-aeo-geo.html">SEO, AEO and GEO</a><a href="white-label.html">White-label for agencies</a><a href="results.html">Results</a><a href="lead-simulator.html">Lead simulator</a></nav>
   <span class="fine">Independent consultancy, not owned or operated by HighLevel Inc. Zenith is a HighLevel affiliate and may earn a commission if you sign up through our link.</span>
 </div></footer>
 
@@ -1615,8 +1615,8 @@ $("#faq").innerHTML = [
 /* ---------- router: each nav item opens its own page ---------- */
 const PAGES = [...document.querySelectorAll(".page")];
 const NAVP = [["services", "Services"], ["ai-agents", "AI Agents"], ["automation", "Automation"], ["marketing", "Marketing"], ["memberships", "Memberships"], ["industries", "Industries"], ["work", "Our Work"], ["process", "Process"], ["contact", "Contact"]];
-$("#links").innerHTML = NAVP.map(p => `<a href="#${p[0]}">${p[1]}</a>`).join("");
-$("#mnav").innerHTML = `<a href="#home">Home <small>00</small></a>` + NAVP.map((p, i) => `<a href="#${p[0]}">${p[1]} <small>${String(i + 1).padStart(2, "0")}</small></a>`).join("") + `<div style="padding-top:22px"><button class="btn primary" data-form>Book a build <span class="arr">→</span></button></div><div class="legal-links" style="padding-top:22px;font-size:.85rem"><a href="https://zenith-automations.com/privacy">Privacy Policy</a><a href="https://zenith-automations.com/terms">Terms &amp; Conditions</a></div>`;
+$("#links").innerHTML = NAVP.map(p => `<a href="#${p[0]}">${p[1]}</a>`).join("") + `<a href="lead-simulator.html">Simulator</a>`;
+$("#mnav").innerHTML = `<a href="#home">Home <small>00</small></a>` + NAVP.map((p, i) => `<a href="#${p[0]}">${p[1]} <small>${String(i + 1).padStart(2, "0")}</small></a>`).join("") + `<a href="lead-simulator.html">Lead simulator <small>↗</small></a><div style="padding-top:22px"><button class="btn primary" data-form>Book a build <span class="arr">→</span></button></div><div class="legal-links" style="padding-top:22px;font-size:.85rem"><a href="https://zenith-automations.com/privacy">Privacy Policy</a><a href="https://zenith-automations.com/terms">Terms &amp; Conditions</a></div>`;
 const burger = $("#burger"), mnav = $("#mnav");
 const setMenu = open => { mnav.hidden = !open; burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
 burger.onclick = () => setMenu(mnav.hidden);
