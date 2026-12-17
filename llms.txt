@@ -17,7 +17,6 @@ Not to be confused with zenithautomations.com (no hyphen), which is a different 
 - [AI voice and chat agents](https://zenith-automations.com/ai-agents): receptionists and chat agents that answer, qualify and book.
 - [SEO, AEO and GEO](https://zenith-automations.com/seo-aeo-geo): getting found on Google and named in AI answers.
 - [White-label for agencies](https://zenith-automations.com/white-label): builds delivered inside the agency's account under its brand.
-- [Results](https://zenith-automations.com/results): six unnamed client projects with what was built and what changed.
 
 ## What we do
 
@@ -32,19 +31,10 @@ Not to be confused with zenithautomations.com (no hyphen), which is a different 
 - Memberships, online courses and communities.
 - Custom snapshots and white-label fulfilment for HighLevel agencies.
 
-## Results (client names private)
-
-- Med spa: from 2 leads a day to a peak of 14; 22 leads in the first 48 hours of a new campaign; cost per lead
-  CA$3.38 on CA$74 of ad spend.
-- Coaching business: three platform subscriptions replaced by one system; every client record migrated.
-- Dental assisting school: website, AI assistant, tour booking, enrollment pipeline, course and community built
-  from the ground up.
-- Equipment rental: website, online booking and Stripe payments; first paying customer within a month of launch.
-
 ## How we work
 
 Fixed-scope projects, not hourly billing. Discovery in days 1 to 2, a written blueprint with a fixed quote by
-day 5, build in weeks 1 to 3, launch in weeks 3 to 4. Most projects go live in three to four weeks.
+day 5, build in weeks 1 to 3, launch in weeks 3 to 4. A typical build is planned to go live in three to four weeks.
 
 ## Industries
 
